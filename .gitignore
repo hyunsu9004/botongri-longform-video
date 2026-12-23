@@ -1,0 +1,7 @@
+/assets/
+/audio/
+/work/
+/renders/
+__pycache__/
+*.pyc
+*.tmp
