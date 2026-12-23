@@ -13,3 +13,7 @@
 5. `python check_picture.py renders/파일명.mp4` (장면 검토)
 
 `assets/`, `audio/`, `work/`, `renders/`는 로컬에 보관한다. Git에 소장님 녹음과 원본 촬영물은 올리지 않는다.
+
+## 화려한 버전 초기 테스트 음성 적용
+
+사용자가 선택한 `보통리_소장님_음성복제_테스트.wav`는 기존 TubeInsight `my_voice_contract` 음성 프로필 및 로컬 Qwen3-TTS 기본 설정으로 생성되었다. `narration_contract.py`로 같은 프로필을 사용하여 전체 대본을 합성하고 `verify_narration.py --contract`로 검토한다. `finish_contract_voice.py`로 화려한 버전의 새 내레이션을 믹싱하고 자막 타이밍을 맞춘다. 원본 영상, 음성 참조, 합성된 음성 파일은 PC에 보관한다.

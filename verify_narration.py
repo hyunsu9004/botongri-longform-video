@@ -1,4 +1,4 @@
-"""Local speech-recognition check of the newly synthesized B narration."""
+"""Local speech-recognition check of a newly synthesized narration."""
 import json
 import re
 import time
@@ -17,11 +17,16 @@ MODEL=Path.home()/'.cache'/'whisper'/'small.pt'
 model=whisper.load_model(str(MODEL),device='cpu')
 plan=json.loads((ROOT/'narration_plan.json').read_text(encoding='utf-8'))
 expected=[c for s in plan for c in s['chunks']]
-dest=ROOT/'work'/'voice_verification.json'
+audio_dir=ROOT/'audio'
+prefix='voice'
+if '--contract' in sys.argv:
+    audio_dir=audio_dir/'contract_voice'
+    prefix='contract_voice'
+dest=ROOT/'work'/f'{prefix}_verification.json'
 if '--only' in sys.argv:
     names=set(sys.argv[sys.argv.index('--only')+1:])
     expected=[c for c in expected if c['file'] in names]
-    dest=ROOT/'work'/'voice_retry_verification.json'
+    dest=ROOT/'work'/f'{prefix}_retry_verification.json'
 checked={}
 
 def clean(text):return re.sub(r'[^가-힣0-9]','',text)
@@ -29,7 +34,7 @@ def clean(text):return re.sub(r'[^가-힣0-9]','',text)
 while len(checked)<len(expected):
     did_work=False
     for clip in expected:
-        name=clip['file'];path=ROOT/'audio'/name
+        name=clip['file'];path=audio_dir/name
         if name in checked or not path.exists():continue
         wav,sr=sf.read(path,dtype='float32');sample=resample_poly(wav,16000, sr)
         model_output=model.transcribe(sample,language='ko',fp16=False,temperature=0.0,condition_on_previous_text=False)

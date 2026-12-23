@@ -24,9 +24,9 @@ def trim(x):
     if not len(active):raise RuntimeError('Silent narration')
     return x[max(0,(active[0]-6)*size):min(len(x),(active[-1]+9)*size)]
 
-def tempo(x,rate):
+def tempo(x,rate,audio_dir=AUDIO):
     if rate<1.004:return x
-    inp=AUDIO/'tempo_in.wav';out=AUDIO/'tempo_out.wav';sf.write(inp,x,SR)
+    inp=audio_dir/'tempo_in.wav';out=audio_dir/'tempo_out.wav';sf.write(inp,x,SR)
     factors=[]
     while rate>2:factors.append('atempo=2');rate/=2
     factors.append(f'atempo={rate:.5f}')
@@ -61,22 +61,24 @@ def caption_pieces(text):
             pieces.append(' '.join(group[:cut])+r'\N'+' '.join(group[cut:]))
     return pieces
 
-def narration():
+def narration(audio_dir=AUDIO,timing_path=None,filters=None):
     plan=json.loads((ROOT/'narration_plan.json').read_text(encoding='utf-8'))
+    if timing_path is None:timing_path=ROOT/'work'/'narration_timing.json'
+    if filters is None:
+        filters='highpass=f=82:p=2,equalizer=f=280:t=q:w=1.0:g=-1.4,equalizer=f=920:t=q:w=1.0:g=-2.8,equalizer=f=2250:t=q:w=1.15:g=-1.5,deesser=i=0.22:m=0.4:f=0.5,loudnorm=I=-23:TP=-4:LRA=8,aresample=24000'
     track=np.zeros(SR*LENGTH,np.float32);events=[];timing=[]
     for scene,offsets in zip(plan,ANCHORS):
         for i,(clip,offset) in enumerate(zip(scene['chunks'],offsets)):
-            raw=AUDIO/clip['file']; polished=AUDIO/f'clean_{clip["file"]}'
+            raw=audio_dir/clip['file']; polished=audio_dir/f'clean_{clip["file"]}'
             if not raw.exists():raise FileNotFoundError(raw)
             if not polished.exists():
-                filters='highpass=f=82:p=2,equalizer=f=280:t=q:w=1.0:g=-1.4,equalizer=f=920:t=q:w=1.0:g=-2.8,equalizer=f=2250:t=q:w=1.15:g=-1.5,deesser=i=0.22:m=0.4:f=0.5,loudnorm=I=-23:TP=-4:LRA=8,aresample=24000'
                 ff(['-i',raw,'-af',filters,'-ar',SR,'-ac',1,polished])
             data,sr=sf.read(polished,dtype='float32');assert sr==SR
             data=trim(data); start=scene['start']+offset
             next_at=scene['start']+offsets[i+1] if i+1<len(offsets) else scene['end']
             max_seconds=next_at-start-.18
             original=len(data)/SR; rate=max(1.,original/max_seconds)
-            data=tempo(data,rate);data=data[:int(max_seconds*SR)]
+            data=tempo(data,rate,audio_dir);data=data[:int(max_seconds*SR)]
             ramp=min(len(data)//2,SR//25);data[:ramp]*=np.linspace(0,1,ramp);data[-ramp:]*=np.linspace(1,0,ramp)
             first=round(start*SR);track[first:first+len(data)]=data
             dur=len(data)/SR;pieces=caption_pieces(clip['text']);total=sum(len(p) for p in pieces);at=start
@@ -85,8 +87,8 @@ def narration():
                 events.append((at,end,p));at=end
             timing.append({'file':clip['file'],'start':start,'duration':dur,'original':original,'tempo':rate})
             print(clip['file'],round(dur,2),'tempo',round(rate,2),flush=True)
-    sf.write(AUDIO/'narration_final.wav',track,SR)
-    (ROOT/'work'/'narration_timing.json').write_text(json.dumps(timing,indent=2),encoding='utf-8')
+    sf.write(audio_dir/'narration_final.wav',track,SR)
+    timing_path.write_text(json.dumps(timing,indent=2),encoding='utf-8')
     return track,events
 
 def music(style):
@@ -114,7 +116,7 @@ def music(style):
     out[:SR*2]*=np.linspace(0,1,SR*2)[:,None];out[-SR*3:]*=np.linspace(1,0,SR*3)[:,None]
     return out
 
-def captions(style,events):
+def captions(style,events,path=None):
     # Solid, unobtrusive caption box for legibility on all material.
     color='&H00FFFFFF' if style=='flash' else '&H00F8F4E9'
     header=f'''[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 2\nScaledBorderAndShadow: yes\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Default,Malgun Gothic,45,{color},&H00FFFFFF,&H88101D23,&H88101D23,-1,0,0,0,100,100,0,0,3,14,0,2,100,100,74,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n'''
@@ -125,7 +127,8 @@ def captions(style,events):
         for mark in [25,65,110,160,195,240,280,315,385]:
             sweep=r'{\an7\move(-420,0,1960,0,0,370)\bord0\shad0\1c&HFBDE31&\1a&H58&\p1}m 0 0 l 150 0 430 1080 280 1080'
             lines.append(f'Dialogue: 1,{ass_time(mark)},{ass_time(mark+.39)},Default,,0,0,0,,{sweep}')
-    path=ROOT/'work'/f'{style}.ass'; path.write_text(header+'\n'.join(lines),encoding='utf-8-sig')
+    if path is None:path=ROOT/'work'/f'{style}.ass'
+    path.write_text(header+'\n'.join(lines),encoding='utf-8-sig')
 
 def main():
     voice,events=narration()

@@ -1,0 +1,170 @@
+[
+  {
+    "file": "s01_01.wav",
+    "start": 0.5,
+    "duration": 8.9,
+    "original": 8.9,
+    "tempo": 1.0
+  },
+  {
+    "file": "s01_02.wav",
+    "start": 12.4,
+    "duration": 7.58,
+    "original": 7.58,
+    "tempo": 1.0
+  },
+  {
+    "file": "s02_01.wav",
+    "start": 25.5,
+    "duration": 9.82,
+    "original": 9.82,
+    "tempo": 1.0
+  },
+  {
+    "file": "s02_02.wav",
+    "start": 43,
+    "duration": 9.72,
+    "original": 9.72,
+    "tempo": 1.0
+  },
+  {
+    "file": "s03_01.wav",
+    "start": 65.4,
+    "duration": 5.3,
+    "original": 5.3,
+    "tempo": 1.0
+  },
+  {
+    "file": "s03_02.wav",
+    "start": 77.5,
+    "duration": 12.56,
+    "original": 12.56,
+    "tempo": 1.0
+  },
+  {
+    "file": "s03_03.wav",
+    "start": 101,
+    "duration": 3.6,
+    "original": 3.6,
+    "tempo": 1.0
+  },
+  {
+    "file": "s04_01.wav",
+    "start": 110.5,
+    "duration": 10.88,
+    "original": 10.88,
+    "tempo": 1.0
+  },
+  {
+    "file": "s04_02.wav",
+    "start": 137,
+    "duration": 10.88,
+    "original": 10.88,
+    "tempo": 1.0
+  },
+  {
+    "file": "s05_01.wav",
+    "start": 160.5,
+    "duration": 12.9,
+    "original": 12.9,
+    "tempo": 1.0
+  },
+  {
+    "file": "s05_02.wav",
+    "start": 180,
+    "duration": 5.92,
+    "original": 5.92,
+    "tempo": 1.0
+  },
+  {
+    "file": "s06_01.wav",
+    "start": 195.5,
+    "duration": 13.04,
+    "original": 13.04,
+    "tempo": 1.0
+  },
+  {
+    "file": "s06_02.wav",
+    "start": 222,
+    "duration": 7.58,
+    "original": 7.58,
+    "tempo": 1.0
+  },
+  {
+    "file": "s07_01.wav",
+    "start": 240.5,
+    "duration": 9.34,
+    "original": 9.34,
+    "tempo": 1.0
+  },
+  {
+    "file": "s07_02.wav",
+    "start": 259,
+    "duration": 9.4,
+    "original": 9.4,
+    "tempo": 1.0
+  },
+  {
+    "file": "s08_01.wav",
+    "start": 280.6,
+    "duration": 5.3,
+    "original": 5.3,
+    "tempo": 1.0
+  },
+  {
+    "file": "s08_02.wav",
+    "start": 293,
+    "duration": 10.72,
+    "original": 10.72,
+    "tempo": 1.0
+  },
+  {
+    "file": "s09_01.wav",
+    "start": 315.4,
+    "duration": 7.1,
+    "original": 7.1,
+    "tempo": 1.0
+  },
+  {
+    "file": "s09_02.wav",
+    "start": 336,
+    "duration": 5.3,
+    "original": 5.3,
+    "tempo": 1.0
+  },
+  {
+    "file": "s09_03.wav",
+    "start": 345,
+    "duration": 8.8,
+    "original": 8.8,
+    "tempo": 1.0
+  },
+  {
+    "file": "s09_04.wav",
+    "start": 362.5,
+    "duration": 4.3,
+    "original": 4.3,
+    "tempo": 1.0
+  },
+  {
+    "file": "s09_05.wav",
+    "start": 368,
+    "duration": 9.32,
+    "original": 9.32,
+    "tempo": 1.0
+  },
+  {
+    "file": "s10_01.wav",
+    "start": 385.4,
+    "duration": 12.42,
+    "original": 12.42,
+    "tempo": 1.0
+  },
+  {
+    "file": "s10_02.wav",
+    "start": 403.3,
+    "duration": 8.38,
+    "original": 8.38,
+    "tempo": 1.0
+  }
+]
